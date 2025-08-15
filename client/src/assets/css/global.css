@@ -1,0 +1,238 @@
+/* Global CSS for WhatsApp Web Clone */
+
+:root {
+  --primary-color: #128C7E;
+  --secondary-color: #25D366;
+  --light-green: #DCF8C6;
+  --chat-bg: #E5DDD5;
+  --sidebar-bg: #FFFFFF;
+  --header-bg: #EDEDED;
+  --text-primary: #000000;
+  --text-secondary: #667781;
+  --text-muted: #8696A0;
+  --border-color: #D1D7DB;
+  --notification-bg: #25D366;
+  --message-out-bg: #D9FDD3;
+  --message-in-bg: #FFFFFF;
+  --hover-bg: #F5F6F6;
+  --active-bg: #F0F2F5;
+  --icon-color: #54656F;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #F0F2F5;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 30%;
+  height: 100%;
+  background-color: var(--sidebar-bg);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background-color: var(--header-bg);
+  height: 60px;
+}
+
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  display: flex;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.chat-item:hover {
+  background-color: var(--hover-bg);
+}
+
+.chat-item.active {
+  background-color: var(--active-bg);
+}
+
+/* Chat Area Styles */
+.chat-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 16px;
+  background-color: var(--header-bg);
+  height: 60px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.chat-messages {
+  flex: 1;
+  background-color: var(--chat-bg);
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH4AkEEjIV+BlLXgAAAB1pVFh0Q29tbWVudAAAAAAAQ3JlYXRlZCB3aXRoIEdJTVBkLmUHAAAANElEQVQ4y2NgYGD4TwFmGHWQJAf9p5I5/0c9NPygGpTEMOqhUQ+NemjUQ8PKQRS75r/hHQoA+SQc0LHcxeAAAAAASUVORK5CYII=');
+  background-repeat: repeat;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 65%;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 7.5px;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.message-time {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-align: right;
+  margin-top: 4px;
+}
+
+.message-in {
+  background-color: var(--message-in-bg);
+  align-self: flex-start;
+  border-top-left-radius: 0;
+}
+
+.message-out {
+  background-color: var(--message-out-bg);
+  align-self: flex-end;
+  border-top-right-radius: 0;
+  margin-left: auto;
+}
+
+.chat-input-container {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  background-color: var(--header-bg);
+  border-top: 1px solid var(--border-color);
+}
+
+.chat-input {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  outline: none;
+  background-color: white;
+  margin: 0 10px;
+}
+
+/* Auth Pages Styles */
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  background-color: #F0F2F5;
+}
+
+.auth-form {
+  background-color: white;
+  padding: 30px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  max-width: 90%;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--text-secondary);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  outline: none;
+}
+
+.btn {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0E7A6D;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    display: none;
+  }
+  
+  .sidebar.active {
+    display: flex;
+  }
+  
+  .chat-area {
+    width: 100%;
+  }
+  
+  .chat-area.hidden {
+    display: none;
+  }
+  
+  .message {
+    max-width: 80%;
+  }
+}
